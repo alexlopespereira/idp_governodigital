@@ -1,0 +1,17 @@
+# Matricula da turma 3 em todos os exercicios de Transformacao Digital.
+# Todos abertos; prazo recomendado ainda nao definido para esta turma.
+turma: TD-2026-03
+
+padrao:
+  abre: 2026-10-30T00:00:00-03:00
+
+exercicios:
+  "1.1":
+  "1.2":
+  "1.3":
+  "1.4":
+  "2.1":
+  "3.1":
+  "4.1":
+  "4.2":
+  "5.1":
