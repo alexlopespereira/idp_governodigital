@@ -20,9 +20,8 @@ requer_repositorio: true
 # que valida o corpo JSON da resposta por campo (não por igualdade bruta de
 # string, para tolerar espaçamento/ordem de chaves).
 #
-# Cada comando é rotulado por um `extract` (definido no CLI, em
-# autograde_idp/evidence/shell.py::commands_for_exercise) e referenciado por
-# `args.extract` nos critérios. Os inputs são FIXOS: como o store começa
+# Cada comando é rotulado por um `extract` em `comandos_shell` e referenciado
+# por `args.extract` nos critérios. Os inputs são FIXOS: como o store começa
 # vazio, o primeiro POST cria a tarefa de id=1, tornando GET/PUT
 # determinísticos.
 #
@@ -37,13 +36,17 @@ requer_repositorio: true
 # handoff em autograde-idp/docs/handoff-exercicio-4.1.md.
 # ===========================================================================
 comandos_shell:
-  - ["curl", "-s", "http://localhost:8000/health"]
-  - ["curl", "-s", "-X", "POST", "http://localhost:8000/tarefas",
-     "-H", "Content-Type: application/json", "-d", "{\"titulo\":\"estudar APIs\"}"]
-  - ["curl", "-s", "http://localhost:8000/tarefas/1"]
-  - ["curl", "-s", "-X", "PUT", "http://localhost:8000/tarefas/1",
-     "-H", "Content-Type: application/json",
-     "-d", "{\"titulo\":\"estudar APIs REST\",\"concluida\":true}"]
+  - cmd: ["curl", "-s", "http://localhost:8000/health"]
+    extract: health
+  - cmd: ["curl", "-s", "-X", "POST", "http://localhost:8000/tarefas",
+          "-H", "Content-Type: application/json", "-d", "{\"titulo\":\"estudar APIs\"}"]
+    extract: post_tarefa
+  - cmd: ["curl", "-s", "http://localhost:8000/tarefas/1"]
+    extract: get_tarefa
+  - cmd: ["curl", "-s", "-X", "PUT", "http://localhost:8000/tarefas/1",
+          "-H", "Content-Type: application/json",
+          "-d", "{\"titulo\":\"estudar APIs REST\",\"concluida\":true}"]
+    extract: put_tarefa
 
 criterios:
   # === Estrutura no GitHub (cross-check, 30 pts) =========================

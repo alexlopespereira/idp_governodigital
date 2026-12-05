@@ -35,7 +35,8 @@ requer_repositorio: true
 # autograde-idp/docs/handoff-exercicio-4.2.md.
 # ===========================================================================
 comandos_shell:
-  - ["python", "cliente_teste.py"]
+  - cmd: ["python", "cliente_teste.py"]
+    extract: mcp_test
 
 criterios:
   # === Estrutura no GitHub (cross-check, 35 pts) =========================
