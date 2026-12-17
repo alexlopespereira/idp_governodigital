@@ -4,6 +4,8 @@ Baixe o [arquivo inicial](https://github.com/alexlopespereira/airflow-lab-idp/bl
 
 Na função `apresentar`, substitua `pass` por um `print` com uma f-string. Use o parâmetro `nome` para produzir exatamente `Olá! Meu nome é Carlos.` quando o nome for Carlos. Informe seu apelido no CLI, nunca no arquivo. Os colegas verão a mensagem. No Airflow abra a execução, escolha **apresentar → Logs** e localize a frase.
 
+Na lista do Airflow, a turma verá o nome de matrícula no título da DAG. Para Aluno Teste, o título é `exercicio-7.1_ALUNO_TESTE`. O arquivo público no GitHub e os links de execução usam um identificador técnico. Se você cadastrou mais de um e-mail, entre com o Gmail da aula.
+
 No Terminal, abra a pasta onde salvou o arquivo.
 
 ```powershell

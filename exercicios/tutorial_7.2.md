@@ -2,7 +2,19 @@
 
 Baixe o [arquivo inicial](https://github.com/alexlopespereira/airflow-lab-idp/blob/main/exemplos/bitcoin.py). Você pode usar IA para entender a tarefa e completar o modelo. Preserve os imports, os parâmetros e o encadeamento. O autograder lê a estrutura do Python e produz a versão executável. Não instale operadores nem guarde chaves no arquivo.
 
-Ajuste o parâmetro `dias` da função `extrair` para sete. Aplique `ultimo_preco_diario(dados)` à coleta e passe a série obtida para `validar`. Depois de validar, chame `publicar` passando as linhas validadas. A CoinGecko fornece a última cotação BTC/USD disponível por dia nos sete dias completos anteriores ao início da execução em UTC. A tabela traz `dia` e `preco_usd`. Confira sete datas distintas no BigQuery, no conjunto `aula07`, tabela de mesmo nome da DAG. No Looker Studio, use o conector BigQuery e uma série temporal com a data como dimensão e a coluna numérica como métrica.
+Ajuste o parâmetro `dias` da função `extrair` para sete. Aplique `ultimo_preco_diario(dados)` à coleta e passe a série obtida para `validar`. Depois de validar, chame `publicar` passando as linhas validadas. A CoinGecko fornece a última cotação BTC/USD disponível por dia nos sete dias completos anteriores ao início da execução em UTC. A tabela traz `dia` e `preco_usd`. Confira sete datas distintas no BigQuery, no conjunto `aula07`, na tabela indicada no comprovante individual. Para a matrícula fictícia Aluno Teste, o identificador SQL é `exercicio-7_2_ALUNO_TESTE` e o nome de exibição é `exercicio-7.2_ALUNO_TESTE`.
+
+Na lista do Airflow, a turma verá o nome de matrícula no título da DAG. Para Aluno Teste, o título é `exercicio-7.2_ALUNO_TESTE`. O arquivo público no GitHub e os links de execução usam um identificador técnico. Se você cadastrou mais de um e-mail, entre com o Gmail da aula.
+
+No Data Studio, selecione a conta Gmail da aula e escolha **BigQuery → Consulta personalizada**. Use o projeto `idp-airflow-lab-2026` para faturamento. Substitua a tabela de exemplo pelo identificador do seu comprovante.
+
+```sql
+SELECT dia, preco_usd
+FROM `idp-airflow-lab-2026.aula07.exercicio-7_2_ALUNO_TESTE`
+ORDER BY dia
+```
+
+Monte uma série temporal com `dia` como dimensão e `preco_usd` como métrica. Mantenha o relatório privado.
 
 Você pode usar variáveis intermediárias ou encadear as funções. O módulo [aula07.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main/exemplos/aula07.py) permite visualizar as dependências localmente com Airflow 3. Para enviar, basta o arquivo da atividade. A [referência de ETL](https://github.com/alexlopespereira/astro-dags-template/blob/main/dags/bitcoin_etl_coingecko.py) ilustra a coleta em lote e a seleção da última observação em UTC. Aqui o laboratório cuida da conexão e da carga em BigQuery. Não copie o agendamento mensal, o acesso ao Postgres nem chamadas HTTP diretas.
 
