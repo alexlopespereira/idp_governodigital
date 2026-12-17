@@ -1,0 +1,17 @@
+exercicio: "7.1"
+titulo: "Minha primeira DAG"
+requer_repositorio: false
+arquivo: minha_primeira_dag.py
+criterios:
+  - id: estrutura
+    peso: 20
+    check: airflow.estrutura
+  - id: tarefa
+    peso: 20
+    check: airflow.tarefa
+  - id: execucao
+    peso: 30
+    check: airflow.execucao
+  - id: mensagem
+    peso: 30
+    check: airflow.mensagem
