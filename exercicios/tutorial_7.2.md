@@ -12,7 +12,7 @@ TABELA_DESTINO = "exercicio-7.2-ANA-SA"
 @dag(dag_id="exercicio-7.2-ANA-SA", schedule=None, catchup=False)
 ```
 
-O autograder confere os nomes com a matrícula antes de reservar uma execução. O Airflow mostra esse título à turma. O arquivo público usa um identificador técnico. Na consulta SQL, use a tabela que aparece no comprovante, por exemplo `exercicio-7_2_ANA_SA`. O [BigQuery restringe os caracteres do identificador](https://docs.cloud.google.com/bigquery/docs/tables#table_naming). Entre com o Gmail cadastrado na turma.
+O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no comprovante, por exemplo `exercicio-7_2_ANA_SA`. Entre com o Gmail cadastrado na turma.
 
 ### Prompt para copiar e colar na IA
 
@@ -30,9 +30,8 @@ REQUISITOS DE AUTENTICAÇÃO E INFRAESTRUTURA
 - O Airflow está hospedado no Google Cloud Composer.
 - A autenticação no BigQuery já está configurada na infraestrutura,
   utilizando a conta de serviço do ambiente de execução.
-- Preserve o import no topo do arquivo e crie o cliente dentro de publicar
+- Preserve o import no topo do arquivo e crie o cliente dentro da função publicar
   usando o código abaixo.
-
 ```python
 from google.cloud import bigquery
 
@@ -45,6 +44,7 @@ client = bigquery.Client(
 - O nome da DAG e o nome da tabela devem seguir exercicio-7.x-MEU-NOME.
   Nesta atividade use "exercicio-7.2-MEU-NOME" em dag_id e TABELA_DESTINO.
   Vou substituir MEU-NOME localmente pelo nome da matrícula.
+- O nome da coluna da cotação na tabela do BigQuery deve ser preco_usd
 - Os imports estão fixos e já preenchidos no topo do arquivo.
   O autograder descarta todos os imports enviados e usa apenas os do
   laboratório. Preserve os originais e não acrescente outros.
@@ -59,42 +59,17 @@ de tabela. O uso de google.cloud.bigquery é permitido.
 REQUISITOS DE IMPLEMENTAÇÃO
 
 - Utilize o arquivo Python inicial fornecido pelo professor.
-- Use a sintaxe do Airflow 3 com airflow.sdk. Preserve @dag, @task,
-  schedule=None, catchup=False e as três assinaturas do arquivo.
-- Em extrair(), programe um único GET com requests.get, uma URL literal
-  e parâmetros constantes na URL ou em params. Pode usar variáveis locais,
-  timeout=5 e raise_for_status(). Retorne a resposta completa com .json().
-  Deixe novas tentativas e agendamento para o laboratório.
-- Em transformar(dados), use variáveis, dicionários, laços for simples,
-  if e listas com append ou uma compreensão de lista simples no return.
-  Não use funções auxiliares, laços aninhados ou bibliotecas adicionais.
-- Em publicar(linhas), crie o client acima e uma configuração com
+- Use a sintaxe do Airflow 3 com airflow.sdk. Preserve @dag, @task
+  e as três assinaturas do arquivo.
+- Em publicar(linhas), crie o client com o código acima e uma configuração com
   bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE").
   Escreva as linhas com client.load_table_from_json usando TABELA_DESTINO
   como segundo argumento e job_config para passar a configuração.
   Aguarde a conclusão com job.result(). Não crie tabelas nem execute SQL.
-- Encadeie extrair, transformar e publicar uma única vez, passando a saída
-  de cada tarefa à próxima. Pode usar variáveis intermediárias.
-- O autograder verifica a estrutura e testa a transformação antes de
-  publicar a DAG e executá-la no Airflow.
 
 Gere o arquivo Python completo, respeitando rigorosamente essas restrições.
 
-Minha tarefa para esta DAG é
-
-Colete cotações de Bitcoin em dólares na CoinGecko. Use o endpoint
-https://api.coingecko.com/api/v3/coins/bitcoin/market_chart
-com vs_currency=usd, days=8 e precision=6. O oitavo dia permite descartar
-o dia atual, ainda incompleto.
-
-Em transformar(dados), use os pares de instante em milissegundos e preço
-de dados["prices"]. Os registros podem vir fora de ordem. Use sorted,
-datetime.fromtimestamp(instante / 1000, timezone.utc).date(), fim_utc()
-e timedelta(days=7). Considere os sete dias anteriores a fim_utc(),
-incluindo o primeiro dia e excluindo o último limite. Selecione a última
-cotação de cada dia UTC. Devolva sete dicionários com as chaves "dia"
-(data em formato ISO, usando .isoformat()) e "preco_usd" (valor do preço).
-O laboratório cuida do arredondamento na carga.
+Meu nome é XXXX_MEU_NOME_XXX, e minha tarefa para esta DAG é: <MINHA TAREFA>
 ````
 
 ## Como a correção funciona
@@ -119,12 +94,12 @@ Confirme a prévia para publicar e aguarde o recibo. Confira o código pelo link
 Repita `autograde status 7.2` até a correção terminar. Consultar o status não consome uma execução. Use **Execução** e **Logs** para acompanhar a DAG no Airflow. Quando o resultado for `sucesso`, o comprovante também mostrará sua tabela e dois links pessoais.
 
 1. Abra **BigQuery**, escolha o Gmail cadastrado na turma e confira as sete datas em **Prévia** (*Preview*).
-2. Volte ao comprovante e abra **Data Studio** com o mesmo Gmail. A consulta da sua tabela já estará preenchida. Se aparecer **Review data access**, confira o projeto `idp-airflow-lab-2026` e sua tabela antes de clicar em **Acknowledge**.
+2. Volte ao feedback do autograder e abra o link **Data Studio** com o mesmo Gmail. A consulta da sua tabela já estará preenchida. Se aparecer **Review data access**, confira o projeto `idp-airflow-lab-2026` e sua tabela antes de clicar em **Acknowledge**.
 3. Selecione o gráfico de série temporal ou adicione um. Defina `dia` como dimensão, em ordem crescente, e `preco_usd` como métrica com agregação **Média**. Remova `Record Count` se aparecer. Confira os sete dias e mantenha o relatório privado.
 
 Se aparecer `Data source was not created` ou `bigquery.jobs.create`, copie o link completo do comprovante para uma janela privativa e entre só com o Gmail da turma. Se o erro persistir, avise o professor com o número do protocolo. Guarde os links pessoais para você.
 
-### Alternativa manual
+### Alternativa manual para criar o dashboard no Data Studio
 
 No Data Studio, escolha **BigQuery → Consulta personalizada** e use `idp-airflow-lab-2026` como projeto de faturamento. Substitua o identificador completo entre crases pelo valor de **Tabela** no seu comprovante.
 
