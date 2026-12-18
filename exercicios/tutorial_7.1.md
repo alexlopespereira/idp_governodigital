@@ -13,8 +13,7 @@ Na lista do Airflow, a turma verá o nome de matrícula no título da DAG. Para 
 ```text
 Estou realizando uma atividade acadêmica de engenharia de dados utilizando
 Apache Airflow 3 e Google Cloud Composer. Use o arquivo inicial fornecido
-pelo professor. Preserve os imports de airflow.sdk, o dag_id de exemplo,
-a configuração da DAG, o parâmetro nome e a chamada da tarefa.
+pelo professor. Preserve os imports de airflow.sdk.
 Minha tarefa para esta DAG é completar apresentar(nome) com um print
 usando uma f-string para que o log mostre exatamente "Olá! Meu nome é Carlos."
 quando nome for Carlos. Use o valor recebido para qualquer nome.
