@@ -1,5 +1,24 @@
 # 7.2 · Bitcoin em sete dias
 
+## Antes de começar
+
+Use **autograde 0.10.0 ou superior** com **Python 3.9 ou superior**. No terminal em que você fará a entrega, confira a versão instalada.
+
+```powershell
+autograde --version
+```
+
+Se a versão for anterior a `0.10.0` ou o comando não for encontrado, instale a versão atual e confira o resultado.
+
+```powershell
+python -m pip install --upgrade "https://github.com/alexlopespereira/autograde-idp/archive/refs/heads/main.zip"
+autograde --version
+```
+
+Se você usa `python3` no macOS ou Linux, substitua `python` por `python3`. Se já atualizou o autograde para outro exercício desta aula, basta conferir a versão.
+
+## Atividade
+
 Baixe [bitcoin.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main/exemplos/bitcoin.py). Implemente as três tarefas de uma DAG que produza a série diária do Bitcoin em dólares nos últimos sete dias completos em UTC e grave o resultado no BigQuery. Envie apenas `bitcoin.py`. Para visualizar a DAG localmente, coloque também [aula07.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main/exemplos/aula07.py) ao lado do arquivo.
 
 ## Identificação da entrega
