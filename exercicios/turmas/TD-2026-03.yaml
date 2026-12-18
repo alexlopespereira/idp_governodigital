@@ -1,9 +1,12 @@
 # Matricula da turma 3 em todos os exercicios de Transformacao Digital.
-# Todos abertos; prazo recomendado ainda nao definido para esta turma.
+# Horário de Brasília. As atividades 1 a 5 aceitam atrasos após 28/12.
+# A aula 7 segue a janela do Composer até 20/12 às 23h59.
 turma: TD-2026-03
 
 padrao:
   abre: 2026-10-30T00:00:00-03:00
+  fecha: 2026-12-28T23:59:59.999999-03:00
+  atraso_por_dia_local: true
 
 exercicios:
   "1.1":
@@ -16,11 +19,11 @@ exercicios:
   "4.2":
   "5.1":
   "7.1":
-    abre: 2026-12-18T18:30:00-03:00
+    abre: 2026-12-18T00:00:00-03:00
     fecha: 2026-12-20T23:59:00-03:00
   "7.2":
-    abre: 2026-12-18T18:30:00-03:00
+    abre: 2026-12-18T00:00:00-03:00
     fecha: 2026-12-20T23:59:00-03:00
   "7.3":
-    abre: 2026-12-18T18:30:00-03:00
+    abre: 2026-12-18T00:00:00-03:00
     fecha: 2026-12-20T23:59:00-03:00
