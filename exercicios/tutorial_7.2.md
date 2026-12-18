@@ -4,12 +4,14 @@ Baixe [bitcoin.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main
 
 ## Identificação da entrega
 
-Use o modelo com `MEU-NOME` se pedir ajuda à IA. Depois, no seu computador, substitua **as duas ocorrências** pelo nome completo da matrícula, em maiúsculas, sem acentos e com hifens entre as palavras. Para Ana Sá, o resultado deve ficar assim.
+Se pedir ajuda à IA, mantenha `MEU-NOME` no modelo. Depois, no seu computador, substitua `MEU-NOME` **apenas em `TABELA_DESTINO`** pelo nome completo da matrícula, em maiúsculas, sem acentos e com hifens entre as palavras. Mantenha `dag_id=TABELA_DESTINO` sem aspas. Veja como fica o início da DAG de Ana Sá.
 
 ```python
 TABELA_DESTINO = "exercicio-7.2-ANA-SA"
 
-@dag(dag_id="exercicio-7.2-ANA-SA", schedule=None, catchup=False)
+@dag(dag_id=TABELA_DESTINO, schedule=None, catchup=False)
+def pipeline():
+    ...
 ```
 
 O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_2_ANA_SA`. Logue no BigQuery com o Gmail cadastrado na turma.
@@ -22,7 +24,7 @@ O [histórico de preços do CoinGecko](https://docs.coingecko.com/demo/reference
 
 **Regras do exercício 7.2**
 
-Dentro de `extrair()`, faça um único GET para `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart` com exatamente `vs_currency=usd`, `days=8` e `precision=6`. Defina a URL e os parâmetros dentro da função. Fora da DAG, a única variável permitida é `TABELA_DESTINO`.
+Dentro de `extrair()`, faça um único GET para `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart` com exatamente `vs_currency=usd`, `days=8` e `precision=6`. Se usar uma variável como `URL_API`, declare-a **dentro de `extrair()`**, junto com os parâmetros. A única variável global permitida é `TABELA_DESTINO`.
 
 **Por que limitar a espera?**
 
@@ -34,9 +36,19 @@ A [biblioteca Requests](https://requests.readthedocs.io/en/stable/user/advanced/
 
 O [limite de chamadas do CoinGecko](https://docs.coingecko.com/docs/errors-and-rate-limits) foi atingido. Na aula, usamos acesso sem chave. Quem usa o mesmo IP de saída compartilha o limite, e até as respostas de erro entram na contagem. Aguarde e consulte `autograde status 7.2` antes de reenviar. Aumentar o `timeout` não libera novas chamadas.
 
+## Como transformar as cotações
+
+Em `transformar(dados)`, use `fim_utc()` como limite exclusivo e subtraia `timedelta(days=7)` para obter o início do período. O autograder aceita um conjunto limitado de operações Python. Para obter a última cotação de cada dia, siga estes passos.
+
+1. Percorra os pares de instante e preço em `sorted(dados["prices"])`. Converta cada instante de milissegundos para segundos antes de obter a data em UTC.
+2. Use `if inicio <= dia < fim:` e guarde o preço em um dicionário com a chave `dia.isoformat()`. Como os pares estão em ordem cronológica, a última cotação substitui as anteriores do mesmo dia.
+3. Percorra os itens do dicionário em ordem de data e devolva uma lista de sete registros com `dia` e `preco_usd`.
+
+Não use `continue`, `set()`, `raise`, `round()` e `float()` nessa tarefa. O validador rejeita essas operações. O laboratório já confere a série de sete dias e a precisão dos preços.
+
 ## Prompt para copiar e colar na IA
 
-Preencha seu prompt ao final das instruções abaixo, depois cole como prompt no seu Agente de IA.
+Preencha `<MINHA TAREFA>` na última linha. Envie o prompt e o arquivo inicial `bitcoin.py` à IA.
 
 ````text
 Estou realizando uma atividade acadêmica de engenharia de dados
@@ -61,9 +73,8 @@ client = bigquery.Client(
 )
 ```
 
-- O nome da DAG e o nome da tabela devem seguir exercicio-7.x-MEU-NOME.
-  Nesta atividade use "exercicio-7.2-MEU-NOME" em dag_id e TABELA_DESTINO.
-  Vou substituir MEU-NOME localmente pelo nome da matrícula.
+- Mantenha TABELA_DESTINO = "exercicio-7.2-MEU-NOME" como única variável
+  global. Vou substituir MEU-NOME localmente pelo nome da matrícula.
 - O nome da coluna da cotação na tabela do BigQuery deve ser preco_usd
 - Os imports estão fixos e já preenchidos no topo do arquivo.
   O autograder descarta todos os imports enviados e usa apenas os do
@@ -79,13 +90,21 @@ de tabela. O uso de google.cloud.bigquery é permitido.
 REQUISITOS DE IMPLEMENTAÇÃO
 
 - Utilize o arquivo Python inicial fornecido pelo professor.
-- Use a sintaxe do Airflow 3 com airflow.sdk. Preserve @dag, @task
-  e as três assinaturas do arquivo.
+- Use Airflow 3 com airflow.sdk. Preserve o decorador do modelo
+  @dag(dag_id=TABELA_DESTINO, schedule=None, catchup=False) e as três
+  funções @task dentro de pipeline(). No fim do arquivo, chame pipeline()
+  uma única vez, sem atribuir o resultado a uma variável.
 - Dentro de extrair(), defina a URL e os parâmetros localmente. Faça um único
   requests.get para https://api.coingecko.com/api/v3/coins/bitcoin/market_chart
   com params={"vs_currency": "usd", "days": 8, "precision": 6} e timeout=5
   fora de params. Retorne o JSON da resposta. Não use chave, parâmetros extras
   nem laços de repetição para tentar a consulta novamente.
+- Em transformar(dados), use fim_utc() e timedelta(days=7). Percorra
+  sorted(dados["prices"]), converta os instantes de milissegundos para
+  datas UTC e filtre com if inicio <= dia < fim. Use dia.isoformat() como
+  chave de um dicionário e guarde o último preço de cada dia.
+  Devolva sete registros em ordem de data, com dia e preco_usd.
+  Não use continue, set(), raise, round() nem float().
 - Em publicar(linhas), crie o client com o código acima e uma configuração com
   bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE").
   Escreva as linhas com client.load_table_from_json usando TABELA_DESTINO
@@ -94,7 +113,7 @@ REQUISITOS DE IMPLEMENTAÇÃO
 
 Gere o arquivo Python completo, respeitando rigorosamente essas restrições.
 
-Meu nome é XXXX_MEU_NOME_XXX, e minha tarefa para esta DAG é: <MINHA TAREFA>
+Minha tarefa para esta DAG é <MINHA TAREFA>.
 ````
 
 ## Como a correção funciona
@@ -113,6 +132,16 @@ autograde notas
 ```
 
 Confirme a prévia para publicar e aguarde o recibo. Confira o código pelo link do GitHub e abra o link da execução com sua conta Google. A publicação é pública e o Airflow é de leitura para a turma. Se ocorrer falha, leia o log, ajuste o arquivo e envie novamente. Uma falha não substitui a melhor nota.
+
+### Se aparecer a mensagem “Use @dag(...) e chame a DAG uma vez”
+
+Essa mensagem também pode indicar uma declaração extra no arquivo. Confira o `bitcoin.py` salvo na pasta em que executou o comando. Se usou o modelo do exercício, após os imports devem restar apenas três elementos no nível principal do arquivo.
+
+1. A atribuição de `TABELA_DESTINO`. Mova `URL_API` e os parâmetros da consulta para dentro de `extrair()`.
+2. A função `pipeline()` com `@dag(dag_id=TABELA_DESTINO, schedule=None, catchup=False)`. Mantenha as três tarefas e o encadeamento dentro dela.
+3. Uma única chamada `pipeline()` no fim do arquivo, sem recuo e sem atribuição como `dag = pipeline()`.
+
+Salve o arquivo e rode `autograde validar 7.2` de novo. Se salvou a correção com outro nome, indique o caminho, por exemplo `autograde validar 7.2 --arquivo ./bitcoin_corrigido.py`.
 
 ## Como conferir o resultado
 
