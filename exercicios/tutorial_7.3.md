@@ -12,7 +12,7 @@ TABELA_DESTINO = "exercicio-7.3-ANA-SA"
 @dag(dag_id="exercicio-7.3-ANA-SA", schedule=None, catchup=False)
 ```
 
-O autograder confere os nomes com a matrícula antes de reservar uma execução. O Airflow mostra esse título à turma. O arquivo público usa um identificador técnico. Na consulta SQL, use a tabela que aparece no comprovante, por exemplo `exercicio-7_3_ANA_SA`. O [BigQuery restringe os caracteres do identificador](https://docs.cloud.google.com/bigquery/docs/tables#table_naming). Entre com o Gmail cadastrado na turma.
+O autograder confere os nomes com a matrícula antes de reservar uma execução. No bigquery, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_3_ANA_SA`. 
 
 ### Prompt para copiar e colar na IA
 
@@ -61,36 +61,17 @@ REQUISITOS DE IMPLEMENTAÇÃO
 - Utilize o arquivo Python inicial fornecido pelo professor.
 - Use a sintaxe do Airflow 3 com airflow.sdk. Preserve @dag, @task,
   schedule=None, catchup=False e as três assinaturas do arquivo.
-- Em extrair(), programe um único GET com requests.get, uma URL literal
-  e parâmetros constantes na URL ou em params. Pode usar variáveis locais,
-  timeout=5 e raise_for_status(). Retorne a resposta completa com .json().
-  Deixe novas tentativas e agendamento para o laboratório.
-- Em transformar(dados), use variáveis, dicionários, laços for simples,
-  if e listas com append ou uma compreensão de lista simples no return.
-  Não use funções auxiliares, laços aninhados ou bibliotecas adicionais.
-- Em publicar(linhas), crie o client acima e uma configuração com
+- O nome da coluna da tabela do OpenFDA que guarda a quantidade de eventos deve ser quantidade
+- Na função publicar(linhas), crie o client acima e uma configuração com
   bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE").
   Escreva as linhas com client.load_table_from_json usando TABELA_DESTINO
   como segundo argumento e job_config para passar a configuração.
   Aguarde a conclusão com job.result(). Não crie tabelas nem execute SQL.
-- Encadeie extrair, transformar e publicar uma única vez, passando a saída
-  de cada tarefa à próxima. Pode usar variáveis intermediárias.
-- O autograder verifica a estrutura e testa a transformação antes de
-  publicar a DAG e executá-la no Airflow.
 
 Gere o arquivo Python completo, respeitando rigorosamente essas restrições.
 
-Minha tarefa para esta DAG é
+Meu nome é XXXX_MEU_NOME_XXX, e minha tarefa para esta DAG é: <MINHA TAREFA>
 
-Consulte as notificações de eventos adversos de medicamentos na openFDA.
-Use o endpoint https://api.fda.gov/drug/event.json com os parâmetros
-search="receivedate:[20250106 TO 20250112]" e count="receivedate".
-A API entrega as contagens diárias de 6 a 12 de janeiro de 2025.
-
-Em transformar(dados), percorra dados["results"]. Converta o campo "time"
-com datetime.strptime(valor, "%Y%m%d").date().isoformat(). Para cada
-data, use o inteiro do campo "count", inclusive se for zero. Devolva uma
-lista de sete dicionários com as chaves "dia" e "quantidade".
 ````
 
 ## Como a correção funciona
@@ -108,7 +89,7 @@ autograde status 7.3
 autograde notas
 ```
 
-Confirme a prévia para publicar e aguarde o recibo. Confira o código pelo link do GitHub e abra o link da execução com sua conta Google. A publicação é pública e o Airflow é de leitura para a turma. Se ocorrer falha, leia o log, ajuste o arquivo e envie novamente. Uma falha não substitui a melhor nota.
+Confirme a prévia para publicar e aguarde o recibo. Confira o código pelo link do GitHub e abra o link do Airflow (para ver a execução) com sua conta Google. O código fica público mas o Airflow é de leitura para a turma. Se ocorrer falha, leia o log, ajuste o arquivo e envie novamente. As falhas intermediárias não afetam a sua nota.
 
 ## Como conferir o resultado
 
