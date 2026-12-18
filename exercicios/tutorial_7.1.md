@@ -59,7 +59,7 @@ Não coloque aspas em NOME_DAG no decorador nem copie o texto da variável
 para o dag_id. Vou personalizar o valor de NOME_DAG após receber o código.
 Dentro da função, defina uma única tarefa com @task,
 chamada apresentar(), sem parâmetros. O corpo deve conter apenas
-print("Olá! Meu nome é Alex."). Chame apresentar() uma vez dentro da DAG
+print("Olá! Meu nome é XXXX."), mude XXXX para o seu nome. Chame apresentar() uma vez dentro da DAG
 e minha_primeira_dag() uma vez no final do arquivo.
 A execução deve funcionar com a configuração vazia. Dispense templates,
 BigQuery e APIs. Gere o arquivo Python completo.
