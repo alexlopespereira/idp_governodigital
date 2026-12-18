@@ -14,7 +14,27 @@ TABELA_DESTINO = "exercicio-7.2-ANA-SA"
 
 O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_2_ANA_SA`. Logue no BigQuery com o Gmail cadastrado na turma.
 
-### Prompt para copiar e colar na IA
+## Consulta ao CoinGecko
+
+**Requisitos da API**
+
+O [histórico de preços do CoinGecko](https://docs.coingecko.com/demo/reference/coins-id-market-chart) usa o identificador da moeda na URL e exige `vs_currency` e `days` na consulta. O parâmetro `precision` é opcional na API. Com oito dias e sem `interval`, a API retorna cotações horárias. Use a última cotação de cada um dos sete dias completos em UTC e descarte o dia em andamento.
+
+**Regras do exercício 7.2**
+
+Dentro de `extrair()`, faça um único GET para `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart` com exatamente `vs_currency=usd`, `days=8` e `precision=6`. Defina a URL e os parâmetros dentro da função. Fora da DAG, a única variável permitida é `TABELA_DESTINO`.
+
+**Por que limitar a espera?**
+
+Cada tarefa tem 60 segundos para terminar. Uma espera longa pode deixar a tarefa sem tempo para outra tentativa. Use `timeout=5` como argumento de `requests.get()`, fora de `params`. O autograder aceita **inteiros de 1 a 5 segundos** e aplica **5 segundos** se você omitir o argumento. Ele recusa `timeout=30` antes da publicação. O CoinGecko não exige esse prazo.
+
+A [biblioteca Requests](https://requests.readthedocs.io/en/stable/user/advanced/#timeouts) aplica esse valor à conexão e aos períodos sem receber dados. A chamada inteira pode levar mais tempo. Fora do autograder, o Requests pode esperar indefinidamente se você omitir o argumento.
+
+**O que fazer se aparecer HTTP 429?**
+
+O [limite de chamadas do CoinGecko](https://docs.coingecko.com/docs/errors-and-rate-limits) foi atingido. Na aula, usamos acesso sem chave. Quem usa o mesmo IP de saída compartilha o limite, e até as respostas de erro entram na contagem. Aguarde e consulte `autograde status 7.2` antes de reenviar. Aumentar o `timeout` não libera novas chamadas.
+
+## Prompt para copiar e colar na IA
 
 Preencha seu prompt ao final das instruções abaixo, depois cole como prompt no seu Agente de IA.
 
@@ -61,6 +81,11 @@ REQUISITOS DE IMPLEMENTAÇÃO
 - Utilize o arquivo Python inicial fornecido pelo professor.
 - Use a sintaxe do Airflow 3 com airflow.sdk. Preserve @dag, @task
   e as três assinaturas do arquivo.
+- Dentro de extrair(), defina a URL e os parâmetros localmente. Faça um único
+  requests.get para https://api.coingecko.com/api/v3/coins/bitcoin/market_chart
+  com params={"vs_currency": "usd", "days": 8, "precision": 6} e timeout=5
+  fora de params. Retorne o JSON da resposta. Não use chave, parâmetros extras
+  nem laços de repetição para tentar a consulta novamente.
 - Em publicar(linhas), crie o client com o código acima e uma configuração com
   bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE").
   Escreva as linhas com client.load_table_from_json usando TABELA_DESTINO
@@ -111,4 +136,8 @@ ORDER BY dia
 
 ## Limites e agendamento
 
-São 20 execuções por aluno nesta atividade. Cada execução admite até sete chamadas externas, incluindo tentativas. Para reservar uma execução adicional use `--agendar 2026-12-19T15:00:00-03:00` com um horário futuro da janela. Cada reserva consome uma execução.
+Você tem 20 execuções nesta atividade. O laboratório permite até sete chamadas externas por execução, contando as tentativas.
+
+Para o CoinGecko, o laboratório reutiliza a resposta do dia em UTC quando disponível. Se precisar consultar a API, faz até três tentativas no total, com 12 segundos de espera entre elas em caso de falha transitória.
+
+Para reservar uma execução adicional, use `--agendar 2026-12-19T15:00:00-03:00` com um horário futuro da janela. Cada reserva consome uma execução.
