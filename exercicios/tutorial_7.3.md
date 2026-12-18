@@ -67,6 +67,7 @@ REQUISITOS DE IMPLEMENTAÇÃO
   Escreva as linhas com client.load_table_from_json usando TABELA_DESTINO
   como segundo argumento e job_config para passar a configuração.
   Aguarde a conclusão com job.result(). Não crie tabelas nem execute SQL.
+- Utilize XCOM para comunicar dados entre a função de Extract, Transform e Lead 
 
 Gere o arquivo Python completo, respeitando rigorosamente essas restrições.
 
