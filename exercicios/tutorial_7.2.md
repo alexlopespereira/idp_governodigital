@@ -12,11 +12,11 @@ TABELA_DESTINO = "exercicio-7.2-ANA-SA"
 @dag(dag_id="exercicio-7.2-ANA-SA", schedule=None, catchup=False)
 ```
 
-O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no comprovante, por exemplo `exercicio-7_2_ANA_SA`. Entre com o Gmail cadastrado na turma.
+O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_2_ANA_SA`. Logue no BigQuery com o Gmail cadastrado na turma.
 
 ### Prompt para copiar e colar na IA
 
-Anexe o modelo inicial à conversa ou cole seu conteúdo junto com o texto abaixo.
+Preencha seu prompt ao final das instruções abaixo, depois cole como prompt no seu Agente de IA.
 
 ````text
 Estou realizando uma atividade acadêmica de engenharia de dados
