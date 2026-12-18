@@ -37,7 +37,8 @@ def minha_primeira_dag():
 
 1. Na linha que começa com `NOME_DAG =`, troque apenas `MEU-NOME` pelo nome completo da matrícula, em maiúsculas, sem acentos e com hifens entre as palavras. Para Ana Sá, a linha fica `NOME_DAG = "exercicio-7.1-ANA-SA"`. Se usar IA, faça essa troca no seu computador depois de receber a resposta.
 2. Mantenha `dag_id=NOME_DAG` no decorador `@dag`. Assim, o Airflow usa o valor que você definiu no início do arquivo.
-3. Substitua `...` pela definição e pela chamada da tarefa `apresentar()`. No final do arquivo, fora da função, chame `minha_primeira_dag()` uma vez.
+3. Configure o restante dos parâmetros da DAG que julgar necessários.
+4. Substitua `...` pela definição e pela chamada da tarefa `apresentar()`. No final do arquivo, fora da função, chame `minha_primeira_dag()` uma vez.
 
 ### O que imprimir no log
 
