@@ -147,6 +147,8 @@ Salve o arquivo e rode `autograde validar 7.2` de novo. Se salvou a correção c
 
 ## Como conferir o resultado
 
+**Primeiro acesso ao Airflow.** Abra o link do recibo em uma janela anônima e entre com o Gmail cadastrado na turma. Se aparecer `403` ou a lista vier vazia, aguarde cerca de um minuto e recarregue a página. Se o erro continuar, informe o horário e o protocolo ao professor. A consulta pelo terminal continua funcionando e você não precisa reenviar o arquivo.
+
 Repita `autograde status 7.2` até a correção terminar. Consultar o status não consome uma execução. Use **Execução** e **Logs** para acompanhar a DAG no Airflow. Quando o resultado for `sucesso`, o comprovante também mostrará sua tabela e dois links pessoais.
 
 1. Abra **BigQuery**, escolha o Gmail cadastrado na turma e confira as sete datas em **Prévia** (*Preview*).

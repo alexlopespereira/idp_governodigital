@@ -58,6 +58,8 @@ Crie uma única tarefa, `apresentar()`, sem parâmetros. Nela, escreva `print("O
 
 ### Como conferir o resultado
 
+**Primeiro acesso ao Airflow.** Abra o link do recibo em uma janela anônima e entre com o Gmail cadastrado na turma. Se aparecer `403` ou a lista vier vazia, aguarde cerca de um minuto e recarregue a página. Se o erro continuar, informe o horário e o protocolo ao professor. A consulta pelo terminal continua funcionando e você não precisa reenviar o arquivo.
+
 No Airflow, abra a DAG com o nome da sua matrícula, selecione a execução e vá até **apresentar → Logs**. Procure a frase completa com seu apelido. Se cadastrou mais de um e-mail, entre com o Gmail da aula. O autograder publica seu nome completo de matrícula no nome do arquivo no GitHub. Para Ana Sá, o arquivo fica em `dags/exercicio-7.1_ANA_SA.py`. Mantenha o nome original do arquivo no seu computador. O código público usa a palavra `Aluno` na mensagem. O autograder coloca seu apelido na cópia privada enviada ao Composer.
 
 ### Prompt para copiar e colar na IA
