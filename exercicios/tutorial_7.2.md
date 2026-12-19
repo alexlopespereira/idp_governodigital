@@ -4,7 +4,7 @@ Baixe [bitcoin.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main
 
 ## Identificação da entrega
 
-Se pedir ajuda à IA, mantenha `MEU-NOME` no modelo. Depois, no seu computador, substitua `MEU-NOME` **apenas em `TABELA_DESTINO`** pelo nome completo da matrícula, em maiúsculas, sem acentos e com hifens entre as palavras. Mantenha `dag_id=TABELA_DESTINO` sem aspas. Veja como fica o início da DAG de Ana Sá.
+Se pedir ajuda à IA, mantenha `MEU-NOME` no modelo. Depois, no seu computador, substitua `MEU-NOME` **apenas em `TABELA_DESTINO`** pelo seu nome, por exemplo `ANA-SA`. Mantenha `dag_id=TABELA_DESTINO` sem aspas. Veja como fica o início da DAG de Ana Sá.
 
 ```python
 TABELA_DESTINO = "exercicio-7.2-ANA-SA"
@@ -14,7 +14,9 @@ def pipeline():
     ...
 ```
 
-O autograder confere os nomes com a matrícula antes de reservar uma execução. Na consulta SQL, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_2_ANA_SA`. Logue no BigQuery com o Gmail cadastrado na turma.
+Mantenha o prefixo `exercicio-7.2-` e use o mesmo nome na DAG e em `TABELA_DESTINO`. Você pode omitir sobrenomes e usar iniciais na ordem da matrícula, mantendo pelo menos um nome por extenso. Para Ana Sá, valem `ANA-SA`, `Ana_Sá` e `Ana`. O autograder aceita acentos, maiúsculas, minúsculas e espaços entre as palavras. A publicação e a tabela usam o nome completo do cadastro autenticado.
+
+Na consulta SQL, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_2_ANA_SA`. Logue no BigQuery com o Gmail cadastrado na turma.
 
 ## Consulta ao CoinGecko
 
@@ -74,7 +76,7 @@ client = bigquery.Client(
 ```
 
 - Mantenha TABELA_DESTINO = "exercicio-7.2-MEU-NOME" como única variável
-  global. Vou substituir MEU-NOME localmente pelo nome da matrícula.
+  global. Vou substituir MEU-NOME pelo meu nome ou uma forma abreviada.
 - O nome da coluna da cotação na tabela do BigQuery deve ser preco_usd
 - Os imports estão fixos e já preenchidos no topo do arquivo.
   O autograder descarta todos os imports enviados e usa apenas os do

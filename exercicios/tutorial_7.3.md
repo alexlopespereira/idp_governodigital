@@ -4,7 +4,7 @@ Baixe [openfda.py](https://github.com/alexlopespereira/airflow-lab-idp/blob/main
 
 ## Identificação da entrega
 
-Use o modelo com `MEU-NOME` se pedir ajuda à IA. Depois, no seu computador, substitua **as duas ocorrências** pelo nome completo da matrícula, em maiúsculas, sem acentos e com hifens entre as palavras. Para Ana Sá, o resultado deve ficar assim.
+Use o modelo com `MEU-NOME` se pedir ajuda à IA. Depois, no seu computador, substitua **as duas ocorrências** pelo seu nome, por exemplo `ANA-SA`. Para Ana Sá, o resultado deve ficar assim.
 
 ```python
 TABELA_DESTINO = "exercicio-7.3-ANA-SA"
@@ -12,7 +12,9 @@ TABELA_DESTINO = "exercicio-7.3-ANA-SA"
 @dag(dag_id="exercicio-7.3-ANA-SA", schedule=None, catchup=False)
 ```
 
-O autograder confere os nomes com a matrícula antes de reservar uma execução. No bigquery, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_3_ANA_SA`. 
+Mantenha o prefixo `exercicio-7.3-` e use o mesmo nome na DAG e em `TABELA_DESTINO`. Você pode omitir sobrenomes e usar iniciais na ordem da matrícula, mantendo pelo menos um nome por extenso. Para Ana Sá, valem `ANA-SA`, `Ana_Sá` e `Ana`. O autograder aceita acentos, maiúsculas, minúsculas e espaços entre as palavras. A publicação e a tabela usam o nome completo do cadastro autenticado.
+
+No BigQuery, use a tabela que aparece no feedback do autograder, por exemplo `exercicio-7_3_ANA_SA`.
 
 ### Prompt para copiar e colar na IA
 
@@ -44,7 +46,7 @@ client = bigquery.Client(
 
 - O nome da DAG e o nome da tabela devem seguir exercicio-7.x-MEU-NOME.
   Nesta atividade use "exercicio-7.3-MEU-NOME" em dag_id e TABELA_DESTINO.
-  Vou substituir MEU-NOME localmente pelo nome da matrícula.
+  Vou substituir MEU-NOME pelo meu nome ou uma forma abreviada.
 - Os imports estão fixos e já preenchidos no topo do arquivo.
   O autograder descarta todos os imports enviados e usa apenas os do
   laboratório. Preserve os originais e não acrescente outros.
